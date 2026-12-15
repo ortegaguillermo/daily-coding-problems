@@ -13,13 +13,13 @@ services:
       - "6464:80"
     networks:
       practicewebsite_net:
-        ipv4_address: 64.64.64.09
+        ipv4_address: 172.30.64.9
     volumes:
       - ./:/var/www/html
       - ./apache_vhost:/etc/apache2/sites-available/
     environment:
       PHP_XDEBUG_ENABLED: 1
-      XDEBUG_CONFIG: remote_host=64.64.64.1
+      XDEBUG_CONFIG: remote_host=172.30.64.1
       PHP_IDE_CONFIG: "serverName=Backend"
     links:
       - mysql
@@ -28,7 +28,7 @@ services:
     image: mysql:5.7
     networks:
       practicewebsite_net:
-        ipv4_address: 64.64.64.10
+        ipv4_address: 172.30.64.10
     ports:
       - 3364:3306
     environment:
@@ -46,7 +46,7 @@ networks:
     ipam:
       driver: default
       config:
-        - subnet: 64.64.64.0/24
-          gateway: 64.64.64.1
+        - subnet: 172.30.64.0/24
+          gateway: 172.30.64.1
         - subnet: 2001:db8:23:19::1/64
           gateway: 2001:db8:23:19::1
